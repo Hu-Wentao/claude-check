@@ -30,3 +30,5 @@ pnpm-debug.log*
 .idea/
 .vercel
 .env*
+_tmp/
+_release/
