@@ -14,7 +14,7 @@ import vercel from '@astrojs/vercel';
 export default defineConfig({
   site: CANONICAL_ORIGIN,
   output: 'static',
-  adapter: vercel(),
+  adapter: vercel({ maxDuration: 60 }), // verify probes wait on upstream models
   i18n: {
     locales: ['en', 'zh'],
     defaultLocale: 'en',

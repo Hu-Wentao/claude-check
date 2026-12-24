@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import VerifyTool from '../../components/VerifyTool.astro';
+import { useTranslations } from '../../i18n/ui';
+
+const t = useTranslations('zh');
+---
+
+<BaseLayout
+  lang="zh"
+  path="/zh/verify/"
+  enPath="/verify/"
+  zhPath="/zh/verify/"
+  title={t('verify.meta.title')}
+  description={t('verify.meta.description')}
+  omitFaq
+>
+  <VerifyTool lang="zh" />
+</BaseLayout>

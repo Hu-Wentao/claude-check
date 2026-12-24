@@ -1,0 +1,314 @@
+---
+import { useTranslations, type Lang } from '../i18n/ui';
+import LangToggle from './LangToggle.astro';
+import SocialLinks from './SocialLinks.astro';
+import Footer from './Footer.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const home = lang === 'zh' ? '/zh/' : '/';
+const guidesHub = lang === 'zh' ? '/zh/guides/' : '/guides/';
+const verifyPath = lang === 'zh' ? '/zh/verify/' : '/verify/';
+
+const strings = {
+  running: t('verify.running'),
+  prediction: t('verify.result.prediction'),
+  confidence: t('verify.result.confidence'),
+  matchExact: t('verify.result.match.exact'),
+  matchFamily: t('verify.result.match.family'),
+  matchNone: t('verify.result.match.none'),
+  claimed: t('verify.result.claimed'),
+  candidates: t('verify.result.candidates'),
+  samples: t('verify.result.samples'),
+  bank: t('verify.result.bank'),
+  lowConfidence: t('verify.result.lowConfidence'),
+  unscorable: t('verify.result.unscorable'),
+  notModel: t('verify.result.notModel'),
+  challenge: t('verify.manual.challenge'),
+  copy: t('verify.manual.copy'),
+  copied: t('verify.manual.copied'),
+  reply: t('verify.manual.reply'),
+};
+---
+
+<header class="nav">
+  <div class="wrap nav__inner">
+    <a class="brand" href={home}>
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <rect width="64" height="64" rx="14" fill="currentColor"></rect>
+        <g fill="#FAF9F5" transform="translate(56 10) scale(-2 2)">
+          <path d="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z"></path>
+        </g>
+      </svg>
+      <span class="brand__text">{t('nav.title')}</span>
+    </a>
+    <nav class="nav__actions">
+      <a class="nav__link" href={home}><span>{t('nav.home')}</span></a>
+      <a class="nav__link" href={verifyPath} aria-current="page"><span>{t('nav.verify')}</span></a>
+      <a class="nav__link" href={guidesHub}><span>{t('nav.guides')}</span></a>
+      <LangToggle lang={lang} />
+      <SocialLinks lang={lang} />
+    </nav>
+  </div>
+</header>
+
+<main class="wrap verify">
+  <h1>{t('verify.title')}</h1>
+  <p class="verify__sub">{t('verify.sub')}</p>
+
+  <div class="verify__tabs" role="tablist">
+    <button type="button" id="tab-api" class="verify__tab is-active" role="tab">{t('verify.mode.api')}</button>
+    <button type="button" id="tab-manual" class="verify__tab" role="tab">{t('verify.mode.manual')}</button>
+  </div>
+
+  <section id="panel-api" class="panel verify__panel">
+    <form id="verify-form">
+      <label class="verify__field">
+        <span>{t('verify.baseUrl')}</span>
+        <input name="baseUrl" type="url" required placeholder="https://api.example.com/v1" autocomplete="off" spellcheck="false" />
+        <small>{t('verify.baseUrl.hint')}</small>
+      </label>
+      <label class="verify__field">
+        <span>{t('verify.model')}</span>
+        <input name="model" type="text" required placeholder="claude-opus-4-8" autocomplete="off" spellcheck="false" />
+        <small>{t('verify.model.hint')}</small>
+      </label>
+      <label class="verify__field">
+        <span>{t('verify.api')}</span>
+        <select name="api">
+          <option value="chat_completions">Chat Completions</option>
+          <option value="responses">Responses</option>
+          <option value="messages">Messages (Anthropic)</option>
+          <option value="gemini">Gemini</option>
+        </select>
+      </label>
+      <label class="verify__field">
+        <span>{t('verify.key')}</span>
+        <input name="apiKey" type="password" required autocomplete="off" spellcheck="false" />
+        <small>{t('verify.key.hint')}</small>
+      </label>
+      <button type="submit" class="verify__run" id="verify-run">{t('verify.run')}</button>
+      <p class="verify__cost">{t('verify.cost')}</p>
+    </form>
+  </section>
+
+  <section id="panel-manual" class="panel verify__panel" hidden>
+    <p class="verify__sub">{t('verify.manual.intro')}</p>
+    <button type="button" class="verify__run" id="manual-get">{t('verify.manual.get')}</button>
+    <div id="manual-challenges"></div>
+    <label class="verify__field" id="manual-claimed-wrap" hidden>
+      <span>{t('verify.manual.claimed')}</span>
+      <input id="manual-claimed" type="text" autocomplete="off" spellcheck="false" />
+    </label>
+    <button type="button" class="verify__run" id="manual-run" hidden>{t('verify.manual.run')}</button>
+  </section>
+
+  <section id="verify-result" class="panel verify__panel" hidden aria-live="polite"></section>
+
+  <section class="verify__how">
+    <h2>{t('verify.how.title')}</h2>
+    <ul>
+      <li>{t('verify.how.1')}</li>
+      <li>{t('verify.how.2')}</li>
+      <li>{t('verify.how.3')}</li>
+      <li>{t('verify.how.4')}</li>
+    </ul>
+    <p class="verify__credit">
+      {t('verify.credit')}
+      <a href="https://github.com/Ikaleio/dubias" target="_blank" rel="noopener noreferrer">Ikaleio/dubias</a>
+      ·
+      <a href="https://github.com/xqy2006/ModelTrace" target="_blank" rel="noopener noreferrer">xqy2006/ModelTrace</a>
+    </p>
+    <p><a href={home}>{t('verify.backHome')}</a></p>
+  </section>
+</main>
+
+<Footer lang={lang} />
+
+<script define:vars={{ strings }}>
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) =>
+    String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  const pct = (p) => (p === null || p === undefined ? '—' : `${(p * 100).toFixed(1)}%`);
+
+  function showResult(html) {
+    const el = $('verify-result');
+    el.innerHTML = html;
+    el.hidden = false;
+    el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  function renderResult(r) {
+    if (r.error && !r.prediction) {
+      showResult(`<p class="verify__verdict is-none">${esc(strings.unscorable)}</p><p class="verify__meta">${esc(r.error)}</p>`);
+      return;
+    }
+    if (r.decision === 'not_model') {
+      showResult(`<p class="verify__verdict is-none">${esc(strings.notModel)}</p>`);
+      return;
+    }
+    if (!r.prediction) {
+      showResult(`<p class="verify__verdict is-none">${esc(strings.unscorable)}</p>`);
+      return;
+    }
+    const matchText =
+      r.match === 'exact' ? strings.matchExact : r.match === 'family' ? strings.matchFamily : r.match === 'none' ? strings.matchNone : '';
+    const matchClass = r.match === 'exact' ? 'is-exact' : r.match === 'family' ? 'is-family' : 'is-none';
+    const bars = (r.candidates || [])
+      .map(
+        (c) => `<div class="verify__bar-row">
+          <span class="verify__bar-name">${esc(c.displayName || c.model)}</span>
+          <span class="verify__bar-track"><span class="verify__bar-fill" style="width:${Math.max(1, (c.probability || 0) * 100)}%"></span></span>
+          <span class="verify__bar-pct">${pct(c.probability)}</span>
+        </div>`,
+      )
+      .join('');
+    const samples = (r.samples || [])
+      .map((s) => `${esc(s.state)} ${s.count}/${s.expectedCount}${s.responseModel ? ` · ${esc(s.responseModel)}` : ''}`)
+      .join(' · ');
+    showResult(`
+      <p class="verify__pred-label">${esc(strings.prediction)}</p>
+      <p class="verify__pred">${esc(r.predictionName || r.prediction)}</p>
+      <p class="verify__conf">${pct(r.probability)} ${esc(strings.confidence)}</p>
+      ${matchText ? `<p class="verify__verdict ${matchClass}">${esc(matchText)}${r.claimed ? ` · ${esc(strings.claimed)}: ${esc(r.claimed)}` : ''}</p>` : ''}
+      ${r.probability !== null && r.probability < 0.75 ? `<p class="verify__meta">${esc(strings.lowConfidence)}</p>` : ''}
+      <h3>${esc(strings.candidates)}</h3>
+      ${bars}
+      <p class="verify__meta">${esc(strings.samples)}: ${samples}</p>
+      <p class="verify__meta">${esc(strings.bank)}: ${esc((r.bankBuiltAt || '').slice(0, 10))}</p>
+    `);
+  }
+
+  async function postVerify(payload) {
+    const res = await fetch('/api/verify', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    return res.json();
+  }
+
+  // Tabs
+  const tabApi = $('tab-api');
+  const tabManual = $('tab-manual');
+  function setTab(manual) {
+    tabApi.classList.toggle('is-active', !manual);
+    tabManual.classList.toggle('is-active', manual);
+    $('panel-api').hidden = manual;
+    $('panel-manual').hidden = !manual;
+  }
+  tabApi.addEventListener('click', () => setTab(false));
+  tabManual.addEventListener('click', () => setTab(true));
+
+  // API mode
+  $('verify-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    const btn = $('verify-run');
+    btn.disabled = true;
+    showResult(`<p class="verify__meta">${esc(strings.running)}</p>`);
+    try {
+      const r = await postVerify({
+        baseUrl: fd.get('baseUrl'),
+        model: fd.get('model'),
+        api: fd.get('api'),
+        apiKey: fd.get('apiKey'),
+      });
+      renderResult(r);
+    } catch {
+      showResult(`<p class="verify__verdict is-none">${esc(strings.unscorable)}</p>`);
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  // Manual mode
+  let challenges = [];
+  $('manual-get').addEventListener('click', async () => {
+    const res = await fetch('/api/verify');
+    const data = await res.json();
+    challenges = data.challenges || [];
+    $('manual-challenges').innerHTML = challenges
+      .map(
+        (c, i) => `<div class="verify__challenge">
+          <p><strong>${esc(strings.challenge)} ${i + 1}</strong>
+          <button type="button" class="verify__copy" data-copy="${i}">${esc(strings.copy)}</button></p>
+          <textarea readonly rows="4">${esc(c.prompt)}</textarea>
+          <textarea id="reply-${i}" rows="4" placeholder="${esc(strings.reply)}"></textarea>
+        </div>`,
+      )
+      .join('');
+    $('manual-claimed-wrap').hidden = false;
+    $('manual-run').hidden = false;
+    document.querySelectorAll('[data-copy]').forEach((b) =>
+      b.addEventListener('click', async () => {
+        await navigator.clipboard.writeText(challenges[Number(b.dataset.copy)].prompt);
+        b.textContent = strings.copied;
+      }),
+    );
+  });
+  $('manual-run').addEventListener('click', async () => {
+    const outputs = challenges.map((c, i) => ({
+      text: $(`reply-${i}`).value,
+      expected_count: c.expected_count,
+    }));
+    showResult(`<p class="verify__meta">${esc(strings.running)}</p>`);
+    try {
+      const r = await postVerify({ outputs, claimed: $('manual-claimed').value || undefined });
+      renderResult(r);
+    } catch {
+      showResult(`<p class="verify__verdict is-none">${esc(strings.unscorable)}</p>`);
+    }
+  });
+</script>
+
+<style>
+  .verify { padding: 36px 20px 64px; }
+  .verify h1 { font-size: clamp(1.7rem, 4vw, 2.4rem); line-height: 1.2; margin: 0 0 12px; }
+  .verify__sub { color: var(--muted); line-height: 1.65; max-width: 46rem; }
+  .verify__tabs { display: flex; gap: 8px; margin: 24px 0 14px; }
+  .verify__tab {
+    padding: 8px 18px; border-radius: 999px; border: 1px solid var(--border-strong);
+    background: var(--surface); color: var(--muted); font-weight: 600; cursor: pointer; font: inherit;
+  }
+  .verify__tab.is-active { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .verify__panel { padding: 22px; margin-bottom: 18px; }
+  .verify__field { display: block; margin-bottom: 16px; }
+  .verify__field span { display: block; font-weight: 650; margin-bottom: 6px; }
+  .verify__field small { display: block; color: var(--muted-2); margin-top: 5px; line-height: 1.5; }
+  .verify__field input, .verify__field select, .verify__challenge textarea {
+    width: 100%; padding: 11px 13px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm);
+    background: var(--surface); color: var(--text); font: inherit;
+  }
+  .verify__run {
+    padding: 12px 26px; border: 0; border-radius: 999px; background: var(--accent); color: #fff;
+    font-weight: 700; cursor: pointer; font: inherit;
+  }
+  .verify__run:hover { background: var(--accent-strong); }
+  .verify__run:disabled { opacity: 0.55; cursor: wait; }
+  .verify__cost, .verify__meta { color: var(--muted-2); font-size: 0.86rem; line-height: 1.6; }
+  .verify__challenge { margin: 18px 0; }
+  .verify__challenge textarea { margin-top: 8px; resize: vertical; }
+  .verify__copy {
+    margin-left: 10px; padding: 3px 12px; border-radius: 999px; border: 1px solid var(--border-strong);
+    background: var(--surface); color: var(--muted); cursor: pointer; font: inherit; font-size: 0.82rem;
+  }
+  .verify__pred-label { color: var(--muted); margin: 0; }
+  .verify__pred { font-size: 1.9rem; font-weight: 750; margin: 4px 0; word-break: break-all; }
+  .verify__conf { color: var(--muted); margin: 0 0 12px; }
+  .verify__verdict { font-weight: 700; padding: 10px 14px; border-radius: var(--radius-sm); }
+  .verify__verdict.is-exact { background: rgba(94, 140, 97, 0.14); color: var(--low); }
+  .verify__verdict.is-family { background: rgba(181, 129, 33, 0.14); color: var(--medium); }
+  .verify__verdict.is-none { background: rgba(191, 77, 61, 0.12); color: var(--high); }
+  .verify__bar-row { display: grid; grid-template-columns: minmax(120px, 220px) 1fr 64px; gap: 12px; align-items: center; margin: 8px 0; }
+  .verify__bar-name { font-family: var(--mono); font-size: 0.84rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .verify__bar-track { height: 10px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+  .verify__bar-fill { display: block; height: 100%; background: var(--accent); border-radius: 999px; }
+  .verify__bar-pct { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); }
+  .verify__how { margin-top: 36px; }
+  .verify__how li { line-height: 1.7; color: var(--muted); margin-bottom: 8px; }
+  .verify__credit { color: var(--muted-2); font-size: 0.86rem; line-height: 1.6; }
+</style>

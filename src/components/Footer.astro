@@ -9,6 +9,7 @@ const t = useTranslations(lang);
 const prefix = lang === 'zh' ? '/zh' : '';
 const guidesUrl = lang === 'zh' ? '/zh/guides/' : '/guides/';
 const newsUrl = lang === 'zh' ? '/zh/news/' : '/news/';
+const verifyUrl = lang === 'zh' ? '/zh/verify/' : '/verify/';
 ---
 
 <footer>
@@ -20,6 +21,8 @@ const newsUrl = lang === 'zh' ? '/zh/news/' : '/news/';
       <a href={guidesUrl}>{t('nav.guides')}</a>
       <span aria-hidden="true">·</span>
       <a href={newsUrl}>{t('nav.news')}</a>
+      <span aria-hidden="true">·</span>
+      <a href={verifyUrl}>{t('nav.verify')}</a>
       <span aria-hidden="true">·</span>
       <a href={`${prefix}/about/`}>{t('footer.about')}</a>
       <span aria-hidden="true">·</span>
