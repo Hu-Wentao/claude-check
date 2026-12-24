@@ -24,6 +24,8 @@ export const ui = {
     'nav.about': 'About',
     'nav.home': 'Home',
     'nav.verify': 'Model Verify',
+    'nav.envCheck': 'Environment Check',
+    'nav.toolSwitch': 'Switch tool',
     'verify.meta.title': 'Model Fingerprint Verify | Is That API Really the Model It Claims?',
     'verify.meta.description':
       'Check whether a model API endpoint really serves the model it advertises. Three number probes, scored against the open Dubias / ModelTrace reference bank. A probability, not proof.',
@@ -406,6 +408,8 @@ export const ui = {
     'nav.about': '关于本站',
     'nav.home': '首页',
     'nav.verify': '模型验真',
+    'nav.envCheck': '环境检测',
+    'nav.toolSwitch': '功能切换',
     'verify.meta.title': '模型指纹验真 | 这个 API 真的是它宣称的模型吗?',
     'verify.meta.description':
       '检测模型 API 端点是否真的在提供它宣称的模型。三道数字探针,与开源 Dubias / ModelTrace 参考库比对打分。这是概率结论,不是身份证明。',

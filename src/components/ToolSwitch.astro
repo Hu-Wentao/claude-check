@@ -1,0 +1,18 @@
+---
+import { useTranslations, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  /** Which tool the current page belongs to; omit on non-tool pages. */
+  active?: 'env' | 'verify';
+}
+const { lang, active } = Astro.props;
+const t = useTranslations(lang);
+const home = lang === 'zh' ? '/zh/' : '/';
+const verifyPage = lang === 'zh' ? '/zh/verify/' : '/verify/';
+---
+
+<nav class="tool-switch" aria-label={t('nav.toolSwitch')}>
+  <a href={home} aria-current={active === 'env' ? 'page' : undefined}>{t('nav.envCheck')}</a>
+  <a href={verifyPage} aria-current={active === 'verify' ? 'page' : undefined}>{t('nav.verify')}</a>
+</nav>

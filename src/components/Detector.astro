@@ -3,6 +3,7 @@ import { useTranslations, type Lang } from '../i18n/ui';
 import { SIGNALS } from '../config/signals';
 import { getGuide, type GuideArticle } from '../config/guides';
 import LangToggle from './LangToggle.astro';
+import ToolSwitch from './ToolSwitch.astro';
 import ScoreRing from './ScoreRing.astro';
 import Mascot from './Mascot.astro';
 import CnModels from './CnModels.astro';
@@ -53,6 +54,7 @@ const apiExamples = [
       </svg>
       <span class="brand__text">{t('nav.title')}</span>
     </a>
+    <ToolSwitch lang={lang} active="env" />
     <nav class="nav__actions">
       <a class="nav__link" href={guidesHub}>
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -61,13 +63,6 @@ const apiExamples = [
           <path d="M6 10h10"></path>
         </svg>
         <span>{t('nav.guides')}</span>
-      </a>
-      <a class="nav__link" href={verifyPage}>
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10Z"></path>
-          <path d="m9 11.5 2 2 4-4.5"></path>
-        </svg>
-        <span>{t('nav.verify')}</span>
       </a>
       <a class="nav__link" href={newsHub}>
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

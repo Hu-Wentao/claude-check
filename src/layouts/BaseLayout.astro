@@ -304,6 +304,37 @@ const jsonLd = {
         color: #fff;
         font-weight: 650;
       }
+
+      /* ---------- tool switch (header segmented control) ---------- */
+      .tool-switch {
+        display: inline-flex;
+        flex: none;
+        gap: 2px;
+        padding: 3px;
+        border: 1px solid var(--border-strong);
+        border-radius: 999px;
+        background: var(--surface);
+        font-size: 0.88rem;
+        font-weight: 600;
+      }
+      .tool-switch a {
+        padding: 5px 16px;
+        border-radius: 999px;
+        color: var(--muted);
+        white-space: nowrap;
+        transition:
+          color 0.18s,
+          background 0.18s;
+      }
+      .tool-switch a:hover {
+        text-decoration: none;
+        color: var(--text);
+      }
+      .tool-switch a[aria-current='page'] {
+        background: var(--accent);
+        color: #fff;
+        font-weight: 650;
+      }
       .nav__link {
         display: inline-flex;
         align-items: center;
@@ -358,6 +389,13 @@ const jsonLd = {
           height: auto;
           min-height: 60px;
           padding-block: 8px;
+          flex-wrap: wrap;
+          row-gap: 8px;
+        }
+        .tool-switch {
+          order: 3;
+          flex-basis: 100%;
+          justify-content: center;
         }
         .nav__actions {
           flex: 1;
@@ -400,6 +438,12 @@ const jsonLd = {
         .icon-link,
         .nav__actions .socials {
           flex-shrink: 0;
+        }
+        .tool-switch {
+          font-size: 0.84rem;
+        }
+        .tool-switch a {
+          padding: 5px 14px;
         }
         .nav__link {
           padding: 6px 7px;

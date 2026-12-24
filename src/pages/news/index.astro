@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { CANONICAL_ORIGIN } from '../../config/site';
 import LangToggle from '../../components/LangToggle.astro';
+import ToolSwitch from '../../components/ToolSwitch.astro';
 import SocialLinks from '../../components/SocialLinks.astro';
 import Footer from '../../components/Footer.astro';
 import ClaudeNews from '../../components/ClaudeNews.astro';
@@ -59,8 +60,8 @@ const breadcrumbJsonLd = {
         </svg>
         <span class="brand__text">{t('nav.title')}</span>
       </a>
+      <ToolSwitch lang={lang} />
       <nav class="nav__actions">
-        <a class="nav__link" href={home}>{t('nav.home')}</a>
         <a class="nav__link" href={guidesHub}>{t('nav.guides')}</a>
         <a class="nav__link" href={newsHub} aria-current="page">{t('nav.news')}</a>
         <a class="nav__link" href={extensionPage}>{t('nav.extension')}</a>

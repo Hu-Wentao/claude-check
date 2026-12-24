@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { CANONICAL_ORIGIN } from '../config/site';
 import LangToggle from './LangToggle.astro';
+import ToolSwitch from './ToolSwitch.astro';
 import SocialLinks from './SocialLinks.astro';
 import AuthorByline from './AuthorByline.astro';
 import Footer from './Footer.astro';
@@ -99,8 +100,8 @@ const jsonLdExtra = [
         </svg>
         <span class="brand__text">{t('nav.title')}</span>
       </a>
+      <ToolSwitch lang={lang} />
       <nav class="nav__actions">
-        <a class="nav__link" href={home}>{t('nav.home')}</a>
         <a class="nav__link" href={guidesHub}>{t('nav.guides')}</a>
         <a class="nav__link" href={newsHub}>{t('nav.news')}</a>
         <a class="nav__link" href={extensionPage}>{t('nav.extension')}</a>

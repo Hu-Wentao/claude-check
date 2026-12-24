@@ -1,6 +1,7 @@
 ---
 import { useTranslations, type Lang } from '../i18n/ui';
 import LangToggle from './LangToggle.astro';
+import ToolSwitch from './ToolSwitch.astro';
 import SocialLinks from './SocialLinks.astro';
 import Footer from './Footer.astro';
 
@@ -45,9 +46,8 @@ const strings = {
       </svg>
       <span class="brand__text">{t('nav.title')}</span>
     </a>
+    <ToolSwitch lang={lang} active="verify" />
     <nav class="nav__actions">
-      <a class="nav__link" href={home}><span>{t('nav.home')}</span></a>
-      <a class="nav__link" href={verifyPath} aria-current="page"><span>{t('nav.verify')}</span></a>
       <a class="nav__link" href={guidesHub}><span>{t('nav.guides')}</span></a>
       <LangToggle lang={lang} />
       <SocialLinks lang={lang} />
