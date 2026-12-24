@@ -112,6 +112,10 @@ const apiExamples = [
 
     <h1>{t('hero.title')}</h1>
 
+    <p class="hero__verify">
+      <a href={verifyPage}>{t('home.verify.heroLink')}</a>
+    </p>
+
     <div class="panel">
       <div class="panel__main">
         <Mascot />
@@ -174,6 +178,27 @@ const apiExamples = [
         </div>
       </div>
     </div>
+  </section>
+
+  <section id="verify-sec" aria-labelledby="verify-title">
+    <div class="section-head">
+      <p class="verify-kicker">{t('home.verify.kicker')}</p>
+      <h2 id="verify-title">{t('home.verify.title')}</h2>
+      <p>{t('home.verify.body')}</p>
+    </div>
+    <div class="guides-showcase">
+      <a class="guide-box" href={verifyPage}>
+        <h3>{t('home.verify.api.title')}</h3>
+        <p>{t('home.verify.api.body')}</p>
+        <span class="guide-box__more">{t('home.verify.cta')}</span>
+      </a>
+      <a class="guide-box" href={verifyPage}>
+        <h3>{t('home.verify.manual.title')}</h3>
+        <p>{t('home.verify.manual.body')}</p>
+        <span class="guide-box__more">{t('home.verify.cta')}</span>
+      </a>
+    </div>
+    <p class="verify-note">{t('home.verify.note')}</p>
   </section>
 
   <section id="scan-sec" aria-labelledby="scan-title">
@@ -548,4 +573,25 @@ const apiExamples = [
     font-weight: 650;
     color: var(--accent-strong);
   }
+
+  /* ---------- home verify intro ---------- */
+  .hero__verify {
+    margin: 14px auto 0;
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+  .verify-kicker {
+    margin: 0 0 6px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--accent-strong);
+  }
+  .verify-note {
+    margin: 14px 0 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
 </style>
+

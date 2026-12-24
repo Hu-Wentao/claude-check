@@ -15,7 +15,7 @@ export const ui = {
   en: {
     'meta.title': 'Claude Check | Are You a Claude "China User"?',
     'meta.description':
-      'One-click check of your browser timezone, language, Chinese fonts and locale to see if Claude Code would flag you as a China user. 100% local, nothing uploaded.',
+      'One-click check of your browser timezone, language, Chinese fonts and locale to see if Claude Code would flag you as a China user. 100% local, nothing uploaded. Plus model fingerprint verify: is that API really the model it claims?',
 
     'nav.title': 'Claude Check',
     'nav.guides': 'Anti-Ban Guides',
@@ -76,6 +76,22 @@ export const ui = {
     'verify.credit':
       'Method and reference bank from the open-source Dubias (formerly lm-detector) and ModelTrace projects, MIT licensed.',
     'verify.backHome': '← Environment check',
+
+    'home.verify.heroLink':
+      'Also here: model fingerprint verify — is that API really the model it claims? →',
+    'home.verify.kicker': 'Second tool · Model fingerprint verify',
+    'home.verify.title': 'You bought Opus. Is it really Opus?',
+    'home.verify.body':
+      'A model name is just a string, and anyone can write it. Relays can quietly swap a flagship for a cheaper model. This tool makes the endpoint write ~300 integers on first instinct, three times, and compares the distribution against an open reference bank. Models cannot write true randomness — their favourite numbers give them away.',
+    'home.verify.api.title': 'API mode',
+    'home.verify.api.body':
+      'Enter the endpoint, the claimed model and a key. Three bare probes run in parallel and you get a ranking with confidence. The key is used in memory for that one round only — never stored, never logged.',
+    'home.verify.manual.title': 'Manual mode',
+    'home.verify.manual.body':
+      'No key handed over. Copy three challenges into a fresh chat with the model, paste the replies back, and score them here.',
+    'home.verify.note':
+      'A probability, not proof. Close variants of one family may not be separable, and low confidence means run another round before concluding.',
+    'home.verify.cta': 'Verify a model →',
 
     'news.title': 'Claude Latest News',
     'news.sub':
@@ -381,7 +397,7 @@ export const ui = {
   zh: {
     'meta.title': 'Claude Check ｜ 你是「Claude 中国用户」吗',
     'meta.description':
-      '一键检测浏览器时区、语言、中文字体与 locale 等信号，评估你是否会被 Claude Code 判定为中国用户并有封号风险。纯本地运行，零数据上传。',
+      '一键检测浏览器时区、语言、中文字体与 locale 等信号，评估你是否会被 Claude Code 判定为中国用户并有封号风险。纯本地运行，零数据上传。另有模型指纹验真：检测 API 端点是否真的在提供它宣称的模型。',
 
     'nav.title': 'Claude Check',
     'nav.guides': '防封指南',
@@ -435,6 +451,19 @@ export const ui = {
     'verify.how.4': '一轮只是信号。要做花钱的决定,多跑几轮,看预测是否稳定。',
     'verify.credit': '方法与参考库来自开源项目 Dubias(原 lm-detector)与 ModelTrace,MIT 许可。',
     'verify.backHome': '← 环境检测',
+
+    'home.verify.heroLink': '本站还有第二个工具：模型指纹验真——这个 API 真的是它宣称的模型吗？→',
+    'home.verify.kicker': '第二个工具 · 模型指纹验真',
+    'home.verify.title': '你买的 Opus，是真 Opus 吗？',
+    'home.verify.body':
+      '模型名只是一个字符串，谁都能写。中转可以悄悄把旗舰换成便宜型号。这个工具让端点凭第一反应写约 300 个整数，写三次，再把分布与开源参考库比对。模型写不出真随机——它偏爱的数字会出卖它。',
+    'home.verify.api.title': '自动验',
+    'home.verify.api.body':
+      '填 endpoint、宣称的型号和 key，三道裸探针并行跑完，给你排名和置信度。key 只在内存里用于这一轮，不存储、不进日志。',
+    'home.verify.manual.title': '手动验',
+    'home.verify.manual.body': '不交 key。把三道题复制到与模型的新对话里，把回复粘回来，在这里打分。',
+    'home.verify.note': '这是概率结论，不是证明。同一家族的相近型号可能分不开；置信度低，就多跑几轮再下结论。',
+    'home.verify.cta': '去验真 →',
 
     'news.title': 'Claude 最新动态',
     'news.sub':
@@ -748,3 +777,4 @@ export function getLangFromUrl(url: URL): Lang {
   if (seg && seg in languages) return seg as Lang;
   return defaultLang;
 }
+
